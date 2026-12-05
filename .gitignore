@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local runtime data and generated model/index files
+*.sqlite3
+*.db
+.cache/
+models/
+index/
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/

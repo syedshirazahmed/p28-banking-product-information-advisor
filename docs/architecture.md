@@ -1,0 +1,100 @@
+# Architecture and module interfaces
+
+## Diagram 1: overall system
+
+```mermaid
+flowchart LR
+    U[User] --> CLI[Python CLI]
+    CLI --> PRE[Input validation and preprocessing]
+    PRE --> ORCH[Conversation orchestrator and response rules]
+    ORCH -->|read session criteria| MEM[(SQLite session memory)]
+    MEM --> ORCH
+    ORCH -->|query plus saved criteria| RET[Semantic retrieval]
+    RET -->|results, source IDs and text| ORCH
+    ORCH --> RESP[Grounded response builder]
+    RESP --> OUT[Output validation]
+    OUT --> CLI
+    CLI --> U
+    ORCH -->|save allowed criteria| MEM
+    RET --> DATA[(Public or synthetic catalogue)]
+```
+
+## Diagram 2: one turn through the app
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant CLI as src/app.py
+    participant V as src/validation.py
+    participant O as src/orchestrator.py
+    participant M as src/memory.py (SQLite)
+    participant R as src/retrieval.py
+    participant A as src/response.py
+    User->>CLI: Text question
+    CLI->>O: handle_turn(session_id, text)
+    O->>V: validate_input(text)
+    V-->>O: valid or safe reason
+    O->>M: load_preferences(session_id) [L5 read]
+    M-->>O: allowed criteria
+    O->>O: extract recognized criteria and prepare query
+    O->>M: update_preferences(session_id, updates) [L5 write]
+    M-->>O: saved criteria
+    O->>R: search_products(query, preferences, top_k=3) [L6]
+    R-->>O: records with product_id, text, source and score
+    O->>A: build_response(text, preferences, records)
+    A-->>O: draft answer tied to the records
+    O->>V: validate_output(draft, records)
+    V-->>O: checked answer
+    O-->>CLI: answer or safe error
+    CLI-->>User: Response with source IDs
+```
+
+The first diagram shows the whole app. The second shows where memory is read and updated and how retrieved source text reaches the response checks. This is one shared application, not four separate bots.
+
+## Who owns each part
+
+| Part | Owner | What it does | Interface |
+|---|---|---|---|
+| CLI and orchestrator | Syed | Reads turns, manages the session, updates recognized criteria, calls modules, handles clarification and errors | `handle_turn(session_id, user_text, components) -> str` |
+| Memory | Ruchi | Creates the local SQLite store and reads, updates, or clears session criteria | `load_preferences(session_id) -> dict`; `update_preferences(session_id, updates) -> dict`; `clear_preferences(session_id) -> None` |
+| Catalogue and search | Husna | Loads the documented data and returns up to three semantic matches | `search_products(query, preferences, top_k=3) -> list[dict]`; records contain `product_id`, `name`, `text`, `source`, and `score` |
+| Responses and validation | Prakhar | Builds controlled, evidence-based answers and checks inputs and outputs | `build_response(user_text, preferences, results) -> str`; `validate_input(user_text) -> (bool, reason)`; `validate_output(answer, results) -> str` |
+
+`ConversationComponents` in `src/orchestrator.py` connects these modules. If an interface changes, update this file and the README before merging. Keep imports one-way: component modules should not import the app or orchestrator.
+
+## What happens on a turn
+
+1. The CLI creates a session ID or accepts `--session-id` to reopen one. The `clear` command erases that session's saved criteria.
+2. The app checks the input before reading memory or searching. Invalid input is not saved.
+3. The orchestrator reads the saved criteria and recognizes only `product_type`, `fee_priority`, `feature_interest`, and `min_balance_constraint`.
+4. The memory module stores only those fields. A new value replaces the old value for that field. Other wording remains in the current search but is not saved as a preference.
+5. Retrieval receives the current question and saved criteria. It returns no more than three records with source IDs and evidence text.
+6. The response builder uses those records. It must cite sources, avoid guessing missing fees or terms, and say when there is not enough evidence.
+7. The output check reviews the draft against the records. If a component fails, the user gets a safe error; the full question should not be written to logs.
+
+## Technology choices
+
+| Area | Planned choice | Why and what to watch for |
+|---|---|---|
+| Language and interface | Python 3.10+ CLI | Small and easy to run; no web deployment is needed for the demo. |
+| Conversation flow | Python functions written by the team | Keeps the action flow visible and easy to explain. |
+| Memory | Local SQLite file | Comes with Python and survives restarts; isolate sessions and provide a clear command. |
+| Semantic retrieval | Local sentence embeddings and cosine similarity; Husna will choose the model and library | Search stays local, but the first model load may take longer and a small catalogue may return weak matches. Record exact setup. |
+| Answer construction | Templates/rules based on retrieved records | Avoids making up facts and needs no API key, though replies may be less flexible than an LLM. |
+| Data | Permitted public descriptions or clearly marked synthetic records | Easy to reproduce; never describe synthetic details as real bank offers. |
+| Remote model/API | None planned for Phase I | No hosted inference charge or network dependency during normal use. |
+
+Measure startup and warm-turn time on the actual demo machine. Record the catalogue size and environment. Do not present an estimate as a measured result. Reliability depends on a reproducible index, bounded search, sourced answers, input/output checks, and clear error paths. The planned design uses local compute and has no hosted model fee.
+
+## Privacy and failure cases
+
+- The input validator should reject blank, oversized, or sensitive-looking text. Do not repeat sensitive input in responses or logs.
+- Handle an empty catalogue, no good match, missing product facts, retrieval errors, and database failures with clear responses. Run and record relevant edge cases.
+- Memory is for search preferences, not a customer profile. Do not save account IDs, credentials, salary, balances, or financial history.
+- The catalogue may be incomplete or out of date. Show where facts came from and do not guess.
+- The app does not recommend a product for a person or determine eligibility.
+- Phase I does not include L4 tool calls or L7-L8 RAG/agentic retrieval features.
+
+## Evidence to save
+
+After the integrated app is available, save a fresh startup, a multi-turn memory example, a semantic paraphrase search with source IDs, and a response whose claims can be traced to retrieved records. Also record invalid input, missing evidence, and component failure behavior where practical. These are things to demonstrate, not results already obtained.
