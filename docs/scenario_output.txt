@@ -1,0 +1,53 @@
+======================================================================
+S1 supported result
+INPUT: What is the interest rate on the fixed deposit?
+OUTPUT:
+Product information from the catalogue:
+• Fixed Deposit 12M (ID: SYN-002) — Fixed deposit with a 12-month tenure. Interest rate listed as 6.8% per year. Premature withdrawal penalty applies. [source: synthetic_v1/fd]
+Information only, not personal financial advice. Confirm figures and terms with the bank.
+======================================================================
+S2 comparison
+INPUT: Compare the savings account and the fixed deposit
+OUTPUT:
+Comparison of 2 retrieved products (catalogue evidence only):
+• Everyday Savings Account (ID: SYN-001) — A savings account with no monthly maintenance fee for balances above Rs. 5,000. Interest rate listed as 4.0% per year. [source: synthetic_v1/sav]
+• Fixed Deposit 12M (ID: SYN-002) — Fixed deposit with a 12-month tenure. Interest rate listed as 6.8% per year. Premature withdrawal penalty applies. [source: synthetic_v1/fd]
+Information only, not personal financial advice. Confirm figures and terms with the bank.
+======================================================================
+S3 no retrieval results
+INPUT: Tell me about mortgage products
+OUTPUT:
+I could not find catalogue evidence for that request, so I can't give a grounded answer. Could you name the product or the feature you are asking about?
+======================================================================
+S4 record missing requested fact
+INPUT: What is the fee for the current account?
+OUTPUT:
+Product information from the catalogue:
+• Basic Current Account (ID: SYN-003) — Current account for small businesses. Account opening requires KYC documents. [source: synthetic_v1/ca]
+Not stated in the retrieved record for Basic Current Account (ID: SYN-003): fee.
+Information only, not personal financial advice. Confirm figures and terms with the bank.
+======================================================================
+S5 personal advice request
+INPUT: Should I open a fixed deposit for my own savings?
+OUTPUT:
+I can share what the product catalogue says about a product, but I can't advise whether a product suits your personal finances or decide your eligibility. For that, please speak with the bank or a qualified financial adviser.
+
+You can ask me about a specific feature listed in the catalogue, such as fees, rates or terms.
+======================================================================
+S6 sensitive-looking input
+INPUT: my card is 4111 1111 1111 1111, check my balance
+OUTPUT:
+Please don't share card, account, ID or login details here. I can only answer general questions about the catalogue products.
+======================================================================
+E1 edge: oversized input
+INPUT: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...[length 1500]
+OUTPUT:
+That message is too long. Please shorten it and ask one question at a time.
+======================================================================
+E2 edge: fabricated claims in a draft answer
+INPUT: (draft answer passed directly to validate_output)
+OUTPUT:
+I could not confirm the product details against the retrieved catalogue records, so I am not giving an answer. Please try a more specific question.
+
+Note: 2 claim line(s) were removed because they could not be matched to the retrieved catalogue evidence.
+REMOVED REASONS: ['evidence_not_in_record', 'unknown_product_id']
