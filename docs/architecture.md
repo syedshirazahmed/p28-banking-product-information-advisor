@@ -72,6 +72,56 @@ The first diagram shows the whole app. The second shows where memory is read and
 6. The response builder uses those records. It must cite sources, avoid guessing missing fees or terms, and say when there is not enough evidence.
 7. The output check reviews the draft against the records. If a component fails, the user gets a safe error; the full question should not be written to logs.
 
+## Session memory (L5) in detail
+
+`src/memory.py` (owner: Ruchi) saves the search criteria for a session so a follow-up such as "Compare them on fees" can use them. It uses only the Python standard library.
+
+```mermaid
+flowchart TD
+    O[Orchestrator] -->|load_preferences session_id| L[Check session ID]
+    L --> Q[SELECT rows for this session only]
+    Q --> F1[Keep allowed fields] --> O
+    O -->|update_preferences session_id, updates| U[Check session ID and that updates is a dict]
+    U --> C[Drop unknown fields, non-text, empty or over 64 characters]
+    C --> W[UPSERT one row per field in one transaction]
+    W --> Q
+    CLI[CLI 'clear' command] -->|clear_preferences session_id| D[DELETE rows for this session only]
+    W & Q & D -.->|sqlite3 error| E[MemoryStoreError with fixed message] -.-> O
+```
+
+**Storage.** The criteria are kept in the local SQLite file `session_memory.sqlite3` at the repository root, so a session can be reopened with `--session-id` after a restart. `*.sqlite3` is in `.gitignore`. The environment variable `P28_MEMORY_DB` or the `db_path=` keyword sets another file; the tests use a temporary file for each test. A connection is opened and closed for each call, which is enough for a single-user CLI.
+
+```sql
+session_preferences(
+    session_id TEXT,
+    field      TEXT CHECK (field IN ('fee_priority', 'feature_interest',
+                                     'min_balance_constraint', 'product_type')),
+    value      TEXT,
+    updated_at TEXT,           -- UTC timestamp, no user text
+    PRIMARY KEY (session_id, field)
+)
+```
+
+**Rules the module enforces itself**, without relying on the orchestrator:
+
+| Rule | How |
+|---|---|
+| Store only the four criteria | Python allowlist drops other keys; the `CHECK` constraint rejects them even if the filter is bypassed. Values must be non-empty text of at most 64 characters. |
+| A new value replaces the old one (UC-04) | One row per `(session_id, field)`; saving uses `INSERT ... ON CONFLICT DO UPDATE`. Fields not mentioned keep their value. |
+| Sessions are separate | Every query has `WHERE session_id = ?` with a bound parameter, so the ID is never treated as SQL. |
+| Bad session IDs are rejected | Empty, non-text, or longer than 128 characters raise `ValueError`. |
+| Failures are safe | Any `sqlite3.Error` becomes `MemoryStoreError` with a fixed message that contains no user text; the orchestrator returns its safe error. |
+| One-way imports | Imports only the standard library, so it keeps its own copy of the allowlist. |
+
+**Known limitations.** See `evidence/experiments/ruchi-memory-experiment.md` and `ruchi-review-orchestrator.md`.
+
+- One value per field: "online or branch access" can keep only one feature.
+- Memory checks field names, not the exact allowed values; the orchestrator checks values in `_safe_preferences`. This is to avoid two copies of the value lists drifting apart. The 64-character limit stops free text being stored.
+- Saved criteria have no expiry. Anyone who knows a session ID on the same machine can reopen it, and old sessions stay until `clear` is used or the file is deleted. This is acceptable for a local demo with synthetic preferences, not for real customers.
+- Changing `product_type` does not remove criteria saved for the previous product type.
+
+Tests: `python -m unittest discover -s tests -v` (`tests/test_memory.py`).
+
 ## Technology choices
 
 | Area | Planned choice | Why and what to watch for |

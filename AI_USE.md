@@ -19,7 +19,8 @@ PENDING - complete personally.
 
 ### Ruchi Mahajan, 2025AB05169
 
-PENDING - complete personally.
+- **Tool:** Claude Code (Anthropic, Claude Opus 5.5 model) in VS Code.
+- **Why I used it:** To understand the existing repository and interfaces, and to help write and test my L5 memory component and its documentation.
 
 ### Prakhar Singh, 2025AB05173
 
