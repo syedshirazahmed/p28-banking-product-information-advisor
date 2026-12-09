@@ -13,4 +13,4 @@ The formula selects **P28, Banking Product Information Advisor**. The Phase I ca
 
 ## Current status
 
-This is a starter repo, not a completed assignment. Syed's D1/D2 work and CLI/orchestrator are here. The other modules, real test results and transcripts, final dependencies, report PDF, GitHub remote and tag, Stream recording and timestamps, coordinator choice, and Canvas deadline check are still outstanding. Keep this note accurate as the team makes progress.
+As of 2026-12-09 all four modules are integrated and the app runs end to end. The five scenarios and the edge runs have been executed and recorded (`docs/TEST_PLAN.md`, `evidence/transcripts/`), 74 automated tests pass, and dependencies are pinned. Still outstanding: two cross-module reviews (Syed on memory, Prakhar on retrieval), Syed's and Husna's `CONTRIBUTIONS.md` rows, the report PDF (draft in `report/REPORT_DRAFT.md`), the Stream recording and timestamps, the coordinator and group ID, the `assignment-1` tag, and the Canvas deadline check. See `docs/ASSIGNMENT_COVERAGE.md`.

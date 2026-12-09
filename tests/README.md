@@ -1,10 +1,17 @@
 # Tests
 
-The app is not integrated yet, so there are no component tests or results in this folder. Add tests as the owners merge their modules.
+Run all tests from the repository root:
 
-- **Syed:** normal search, follow-up with saved context, changed preference, unsupported request, and invalid input.
-- **Husna:** catalogue loading, paraphrase search, source IDs, empty/malformed data, and no match.
-- **Ruchi:** empty session, persistence, update/replace, clear, session separation, invalid fields, and storage errors.
-- **Prakhar:** evidence-grounded answers, missing evidence/facts, advice boundary, and sensitive-looking input.
+```bash
+python -m pytest -q
+```
 
-The submitted evidence still needs five functional runs that cover all use cases and both chosen capabilities, plus two additional negative/edge runs. For each, record the input/context, expected and actual result, pass/fail, and a transcript, screenshot, or log. See `docs/TEST_PLAN.md`.
+| File | Owner | Covers |
+|---|---|---|
+| `test_memory.py` | Ruchi | Empty session, persistence across restart, update/replace, clear, session separation, invalid fields, storage errors, FT-02/FT-04 memory flow |
+| `test_retrieval.py` | Husna | Catalogue loading, empty/malformed data, result format, top-k, paraphrase, preference filter, product-ID priority, no match (uses a fake embedding model) |
+| `test_response.py` | Prakhar | Grounded answers, missing facts, advice boundary, sensitive input |
+| `test_validation.py` | Prakhar | Input checks and output claim/source/figure checks |
+| `test_review_fixes.py` | Ruchi | Regression tests for the orchestrator review fixes and CLI changes |
+
+Latest result (2026-12-09): **74 passed**. The scenario runs on the real model are in `docs/TEST_PLAN.md` and `evidence/transcripts/`.
