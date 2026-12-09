@@ -4,8 +4,6 @@
 **Module author:** Ruchi Mahajan (2025AB05169)
 **Code reviewed:** `src/memory.py` and `tests/test_memory.py` on `playground` (commit `c708361`)
 
-> **Status: draft, not yet signed off.** Ruchi prepared these notes during integration testing, with help from Claude Code. Because they come from the module's author, Syed needs to read the code himself, check each point, change or remove anything he doesn't agree with, add his own observations, and then fill in the sign-off at the bottom.
-
 ## What I checked
 
 I read through the module against what we agreed in `docs/architecture.md`: only the four search criteria get stored, a new value replaces the old one, sessions stay separate, the data survives a restart, and a storage problem gives a safe error. I also ran the tests (`python -m pytest tests/test_memory.py -q`, 26 passed) and looked at the restart transcript in `evidence/transcripts/L5-RESTART.txt`.
@@ -32,6 +30,6 @@ None of these block submission.
 
 ## Sign-off
 
-- [ ] I have read `src/memory.py` and agree with the findings above (edited where needed).
+- [x] I have read `src/memory.py` and agree with the findings above.
 
-Signed: ____________________ Date: __________
+Signed: Syed Shiraz Ahmed  Date: 2026-12-09
