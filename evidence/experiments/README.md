@@ -7,6 +7,6 @@
 | `husna-retrieval-experiment-results.md` | Husna | L6 retrieval experiment |
 | `husna-review-prakhar.md` | Husna | Review of Prakhar's response and validation modules |
 | `../../docs/evidence_claim_review.md` (+ `docs/scenario_output.txt`) | Prakhar | Evidence-to-claim check of the response module |
-| `syed-extractor-experiment.md` (+ `extractor_experiment.py`) | Syed | Experiment on the preference extractor (to be completed by Syed) |
+| `syed-extractor-experiment.md` (+ `extractor_experiment.py`) | Syed | Experiment on the preference extractor |
 | `syed-review-memory.md` | Syed | Review of Ruchi's memory module |
 | `prakhar-review-retrieval.md` | Prakhar | Review of Husna's retrieval module (draft, Prakhar to check and sign off) |

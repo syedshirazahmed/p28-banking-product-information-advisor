@@ -8,7 +8,7 @@ OpenAI Codex helped with early drafts for Syed's code and project documents. The
 - **How it was used:** Coding and writing help for the P28 starter. Also used it to distribute the tasks amongst team members and keep a track on completion. 
 - **Files drafted with assistance:** `src/app.py`, `src/orchestrator.py`, `docs/problem-use-cases.md`, `README.md`, and the repository templates.
 - **Example of use:** Asked for a first draft of the P28 conversation flow and assignment documents.
-- **Claude Code (Anthropic):** Helped draft my review of the memory module (`evidence/experiments/syed-review-memory.md`). I went through `src/memory.py` with it, checked each finding against the code, and signed off.
+- **Claude Code (Anthropic):** Helped draft my review of the memory module (`evidence/experiments/syed-review-memory.md`) and the write-up of my extractor experiment (`evidence/experiments/syed-extractor-experiment.md`). I went through `src/memory.py` with it and checked each finding against the code, ran the experiment, and reviewed both documents before signing off.
 
 ## Other members
 
