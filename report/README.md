@@ -14,3 +14,14 @@ The coordinator will assemble one PDF in this order:
 10. AI-use disclosure, including each person's own declaration.
 
 Use `Group_[ID]_A1_PhaseI_Report.pdf` as the filename. Build the report from verified code and actual runs; this checklist is not evidence by itself.
+
+## Building the PDF
+
+The report source is `Group_78_A1_PhaseI_Report.md`. It pulls in `CONTRIBUTIONS.md`, `AI_USE.md`, `STREAM_LINK.txt`, the architecture diagrams and the FT-04 transcript when built, so update those files rather than copying text into the report.
+
+```bash
+python -m pip install markdown     # one-time; not needed to run the app
+python report/build_report.py      # writes report/Group_78_A1_PhaseI_Report.pdf
+```
+
+The build needs Google Chrome (or Microsoft Edge) and internet access for drawing the diagrams. It prints how many placeholders or PENDING values remain; that number should be 0 for the final PDF.

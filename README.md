@@ -15,7 +15,7 @@ The assignment formula selects **P28**: 5443 + 5042 + 5169 + 5173 = 20,827; (20,
 | Ruchi Mahajan | 2025AB05169 | L5 session memory (`src/memory.py`) |
 | Prakhar Singh | 2025AB05173 | Grounded responses and validation (`src/response.py`, `src/validation.py`) |
 
-Coordinator: PENDING (group to choose).
+**Group ID:** 78. **Coordinator:** Syed Shiraz Ahmed.
 
 ## Design and scope
 

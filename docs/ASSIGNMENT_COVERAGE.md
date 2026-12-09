@@ -4,7 +4,7 @@ Status as of 2026-12-09. "Done" means the work exists in the repository and was 
 
 | Requirement | Owner | Where to find it | Status |
 |---|---|---|---|
-| Formula-selected project and team details | Syed/coordinator | `README.md`, `docs/problem-use-cases.md` | Done; **coordinator and group ID still to be added** |
+| Formula-selected project and team details | Syed/coordinator | `README.md`, `docs/problem-use-cases.md` | Done (group 78, coordinator Syed Shiraz Ahmed) |
 | Problem, users, purpose of chat, scope, constraints and measurable goals | Syed | `docs/problem-use-cases.md` | Done |
 | Five use cases with required fields and lesson mapping | Syed with module owners | `docs/problem-use-cases.md` | Done; all five executed (FT-01 to FT-05) |
 | Two diagrams, interfaces, state flow and error handling | Syed; Ruchi (memory) | `docs/architecture.md` | Done |
@@ -13,8 +13,8 @@ Status as of 2026-12-09. "Done" means the work exists in the repository and was 
 | Five scenario runs and runtime evidence for L5/L6 | All four | `evidence/transcripts/`, `docs/TEST_PLAN.md` | Done |
 | Setup instructions, dependencies and safe configuration | Syed/coordinator | `README.md`, `requirements.txt`, `.env.example` | Done; versions pinned |
 | Five functional tests, two extra edge tests, and limitations | All four | `docs/TEST_PLAN.md`, `tests/`, `evidence/` | Done; 74 automated tests pass |
-| Individual code, test, experiment/review and cross-module review | Each member | `CONTRIBUTIONS.md`, `evidence/experiments/`, `docs/evidence_claim_review.md` | **Partial:** Syed's review of memory and Prakhar's review of retrieval are missing; Syed's and Husna's rows are PENDING |
-| Technical report PDF | Coordinator | `report/` | **Pending:** draft in `report/REPORT_DRAFT.md`; add group ID and links, export to PDF |
+| Individual code, test, experiment/review and cross-module review | Each member | `CONTRIBUTIONS.md`, `evidence/experiments/`, `docs/evidence_claim_review.md` | **Partial:** all four reviews exist; Syed's and Prakhar's are drafts awaiting their sign-off. Syed's row is still PENDING |
+| Technical report PDF | Coordinator | `report/` | **Pending:** draft in `report/Group_78_A1_PhaseI_Report.md`; add group ID and links, export to PDF |
 | 12-20 minute individual demos | All four | `CONTRIBUTIONS.md`, `STREAM_LINK.txt` | **Pending:** record, upload, timestamp and check access |
 | GitHub URL, readable history and `assignment-1` tag | Coordinator | Git history, `README.md` | **Pending:** URL added; tag after final merge |
 | AI disclosure and individual declarations | Each member | `AI_USE.md` | **Partial:** all four entries exist; each member should confirm what they changed and tested |
