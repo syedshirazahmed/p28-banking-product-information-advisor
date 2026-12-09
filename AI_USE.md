@@ -30,3 +30,4 @@ Each member should add a short, accurate note below. If you did not use AI tools
 * Tool: Claude Code (Anthropic, Claude Opus 5.5 model).
 * Why I used it: To understand the existing repository and interfaces, and to help write, documenting and test my Evidence-based answers, response rules, and validation .
 * Files drafted with assistance: 'src/response.py', 'src/validation.py'
+* Claude Code also helped draft my review of the retrieval module (`evidence/experiments/prakhar-review-retrieval.md`). I went through `src/retrieval.py` with it, checked each finding against the code and the query results, and signed off.

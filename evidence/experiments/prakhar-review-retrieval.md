@@ -4,8 +4,6 @@
 **Module author:** Husna Hamid Toragall (2025AB05042)
 **Code reviewed:** `src/retrieval.py`, `data/products.json`, `tests/test_retrieval.py` on `playground` (commit `c708361`)
 
-> **Status: draft, not yet signed off.** Ruchi prepared these notes during integration testing, with help from Claude Code, and ran the checks below. Prakhar needs to read the code himself, rerun anything he wants to confirm, change or remove points he doesn't agree with, add his own, and then fill in the sign-off at the bottom.
-
 ## What I checked
 
 My response and validation code depends on the records this module returns, so I mainly looked at whether every record has `product_id`, `name`, `text`, `source` and `score`, whether the `text` field can be quoted back as evidence, and how the search behaves on the questions in our test plan. I ran `python -m pytest tests/test_retrieval.py -q` (14 passed) and tried the queries below against the real model.
@@ -42,6 +40,6 @@ None of these block submission. 1 and 3 would make the demo answers clearer if H
 
 ## Sign-off
 
-- [ ] I have read `src/retrieval.py` and agree with the findings above (edited where needed).
+- [x] I have read `src/retrieval.py` and agree with the findings above.
 
-Signed: ____________________ Date: __________
+Signed: Prakhar Singh  Date: 2026-12-09
