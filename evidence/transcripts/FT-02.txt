@@ -1,0 +1,23 @@
+Scenario: FT-02 - UC-02 multi-turn comparison using saved criteria
+Run at: 2026-12-09T15:46:57
+Environment: Windows 11, Python 3.13.14
+Session ID: ft-02
+Command: python evidence/run_test_plan.py FT-02
+
+You: I'm comparing savings accounts and prefer low monthly charges.
+Assistant: Product information from the catalogue:
+• Basic Access Savings (ID: P-06) — Basic Access Savings savings account A fictional basic savings account example focused on simple access, low balance requirements and essential banking facilities. Monthly maintenance fee: No monthly maintenance fee in this fictional example Minimum balance: No minimum balance in this fictional example Features: basic account access, debit card, branch and digital access Conditions: Illustrative terms only; not an actual bank product. [source: SYNTH-P-06]
+• Everyday Saver (ID: P-01) — Everyday Saver savings account A fictional everyday savings account for people who want simple digital access and a low ongoing account charge. Monthly maintenance fee: ₹0 in this fictional example Minimum balance: ₹0 in this fictional example Features: mobile banking, online transfers, digital statements Conditions: Illustrative terms only; not an actual bank product. [source: SYNTH-P-01]
+• Digital Start Account (ID: P-03) — Digital Start Account savings account A fictional online-first savings account designed around app access, paperless statements and digital transfers. Monthly maintenance fee: ₹10 per month in this fictional example Minimum balance: ₹500 in this fictional example Features: mobile app, paperless statements, online transfers Conditions: Illustrative terms only; not an actual bank product. [source: SYNTH-P-03]
+Information only, not personal financial advice. Confirm figures and terms with the bank.
+[log] saved criteria after this turn: {'fee_priority': 'low or no fees', 'product_type': 'savings account'}
+[log] turn time: 14231 ms
+
+You: Compare the options on fees and minimum balance.
+Assistant: Comparison of 3 retrieved products (catalogue evidence only):
+• Basic Access Savings (ID: P-06) — Basic Access Savings savings account A fictional basic savings account example focused on simple access, low balance requirements and essential banking facilities. Monthly maintenance fee: No monthly maintenance fee in this fictional example Minimum balance: No minimum balance in this fictional example Features: basic account access, debit card, branch and digital access Conditions: Illustrative terms only; not an actual bank product. [source: SYNTH-P-06]
+• Digital Start Account (ID: P-03) — Digital Start Account savings account A fictional online-first savings account designed around app access, paperless statements and digital transfers. Monthly maintenance fee: ₹10 per month in this fictional example Minimum balance: ₹500 in this fictional example Features: mobile app, paperless statements, online transfers Conditions: Illustrative terms only; not an actual bank product. [source: SYNTH-P-03]
+• Everyday Saver (ID: P-01) — Everyday Saver savings account A fictional everyday savings account for people who want simple digital access and a low ongoing account charge. Monthly maintenance fee: ₹0 in this fictional example Minimum balance: ₹0 in this fictional example Features: mobile banking, online transfers, digital statements Conditions: Illustrative terms only; not an actual bank product. [source: SYNTH-P-01]
+Information only, not personal financial advice. Confirm figures and terms with the bank.
+[log] saved criteria after this turn: {'fee_priority': 'low or no fees', 'product_type': 'savings account'}
+[log] turn time: 87 ms

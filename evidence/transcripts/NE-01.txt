@@ -1,0 +1,15 @@
+Scenario: NE-01 - Blank and whitespace-only input
+Run at: 2026-12-09T15:48:04
+Environment: Windows 11, Python 3.13.14
+Session ID: ne-01
+Command: python evidence/run_test_plan.py NE-01
+
+You: 
+Assistant: Please enter a short, non-sensitive question about catalogue information.
+[log] saved criteria after this turn: {}
+[log] turn time: 0 ms
+
+You:    
+Assistant: Please enter a short, non-sensitive question about catalogue information.
+[log] saved criteria after this turn: {}
+[log] turn time: 0 ms

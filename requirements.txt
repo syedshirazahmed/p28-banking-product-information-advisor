@@ -1,0 +1,7 @@
+# Versions tested together on Windows 11 with Python 3.13 (2026-12-09).
+# The CLI, orchestrator, memory, response and validation modules use only the
+# standard library; these packages are for L6 retrieval and the test suite.
+numpy==2.5.5
+sentence-transformers==6.3.0
+torch==2.15.0
+pytest==9.2.0

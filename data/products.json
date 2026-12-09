@@ -1,0 +1,73 @@
+{
+  "catalogue_version": "1.0",
+  "data_type": "synthetic_demo_data",
+  "notice": "All products and values in this file are fictional examples created only for the P28 academic demonstration. They are not real bank offers.",
+  "products": [
+    {
+      "product_id": "P-01",
+      "name": "Everyday Saver",
+      "product_type": "savings account",
+      "description": "A fictional everyday savings account for people who want simple digital access and a low ongoing account charge.",
+      "monthly_maintenance_fee": "₹0 in this fictional example",
+      "minimum_balance": "₹0 in this fictional example",
+      "features": ["mobile banking", "online transfers", "digital statements"],
+      "conditions": ["Illustrative terms only; not an actual bank product."],
+      "source_id": "SYNTH-P-01"
+    },
+    {
+      "product_id": "P-02",
+      "name": "Branch Plus Savings",
+      "product_type": "savings account",
+      "description": "A fictional savings account for customers who value in-person branch support and routine account assistance.",
+      "monthly_maintenance_fee": "₹50 per month in this fictional example",
+      "minimum_balance": "₹2,000 in this fictional example",
+      "features": ["branch assistance", "passbook", "mobile banking"],
+      "conditions": ["Illustrative terms only; not an actual bank product."],
+      "source_id": "SYNTH-P-02"
+    },
+    {
+      "product_id": "P-03",
+      "name": "Digital Start Account",
+      "product_type": "savings account",
+      "description": "A fictional online-first savings account designed around app access, paperless statements and digital transfers.",
+      "monthly_maintenance_fee": "₹10 per month in this fictional example",
+      "minimum_balance": "₹500 in this fictional example",
+      "features": ["mobile app", "paperless statements", "online transfers"],
+      "conditions": ["Illustrative terms only; not an actual bank product."],
+      "source_id": "SYNTH-P-03"
+    },
+    {
+      "product_id": "P-04",
+      "name": "Small Business Current",
+      "product_type": "current account",
+      "description": "A fictional current account for small businesses that need frequent incoming and outgoing payments and branch support.",
+      "monthly_maintenance_fee": "₹150 per month in this fictional example",
+      "minimum_balance": "₹10,000 in this fictional example",
+      "features": ["business payments", "branch assistance", "account statements"],
+      "conditions": ["Illustrative terms only; not an actual bank product."],
+      "source_id": "SYNTH-P-04"
+    },
+    {
+      "product_id": "P-05",
+      "name": "Flexi Fixed Deposit",
+      "product_type": "fixed deposit",
+      "description": "A fictional fixed-term deposit example for people comparing deposit periods and early-withdrawal conditions.",
+      "monthly_maintenance_fee": "Not applicable in this fictional example",
+      "minimum_balance": "₹5,000 deposit in this fictional example",
+      "features": ["fixed term", "deposit receipt", "premature withdrawal subject to stated conditions"],
+      "conditions": ["No interest rate is specified; ask the catalogue owner to add a verified illustrative rate before discussing returns.", "Illustrative terms only; not an actual bank product."],
+      "source_id": "SYNTH-P-05"
+    },
+    {
+      "product_id": "P-06",
+      "name": "Basic Access Savings",
+      "product_type": "savings account",
+      "description": "A fictional basic savings account example focused on simple access, low balance requirements and essential banking facilities.",
+      "monthly_maintenance_fee": "No monthly maintenance fee in this fictional example",
+      "minimum_balance": "No minimum balance in this fictional example",
+      "features": ["basic account access", "debit card", "branch and digital access"],
+      "conditions": ["Illustrative terms only; not an actual bank product."],
+      "source_id": "SYNTH-P-06"
+    }
+  ]
+}

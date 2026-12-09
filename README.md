@@ -1,41 +1,33 @@
 # Banking Product Information Advisor (P28)
 
-## Current state
+A Python command-line chat app that answers questions about a small catalogue of **fictional** banking products. It remembers a few search preferences across turns (L5), finds products by meaning rather than exact words (L6), and gives the product ID and source for every product fact. It does not give personal financial advice, decide eligibility, access accounts, or make transactions. Do not enter credentials, account numbers, salary, balances, or other personal financial details.
 
-This repository has Syed's starter work: the problem and use cases, architecture, CLI, and conversation orchestrator. It is not yet a complete app. The memory, retrieval, response, and validation modules still need to be added by their owners before the app can run end to end.
-
-## What we plan to build
-
-A Python chat app that searches a small collection of public or synthetic banking-product descriptions. It will remember a few search preferences between turns, find relevant entries by meaning, and answer with the source for each product fact.
-
-This is for general product information. Do not enter account credentials, account numbers, salary, balances, or personal financial history. The app will not give personal financial advice, determine eligibility, access bank accounts, or make transactions.
+**Repository:** https://github.com/syedshirazahmed/p28-banking-product-information-advisor
 
 ## Project and team
 
 The assignment formula selects **P28**: 5443 + 5042 + 5169 + 5173 = 20,827; (20,827 mod 50) + 1 = 28.
 
-- Syed Shiraz Ahmed (2025AA05443) - CLI, conversation flow, D1 and overall architecture
-- Husna Hamid Toragall (2025AB05042) - catalogue and semantic retrieval
-- Ruchi Mahajan (2025AB05169) - conversation memory
-- Prakhar Singh (2025AB05173) - grounded responses and validation
-- Coordinator - the group has not selected one yet
+| Member | Registration | Module |
+|---|---|---|
+| Syed Shiraz Ahmed | 2025AA05443 | CLI and conversation flow (`src/app.py`, `src/orchestrator.py`), problem definition, architecture |
+| Husna Hamid Toragall | 2025AB05042 | Catalogue and L6 semantic retrieval (`data/`, `src/retrieval.py`) |
+| Ruchi Mahajan | 2025AB05169 | L5 session memory (`src/memory.py`) |
+| Prakhar Singh | 2025AB05173 | Grounded responses and validation (`src/response.py`, `src/validation.py`) |
+
+**Group ID:** 78. **Coordinator:** Syed Shiraz Ahmed.
 
 ## Design and scope
 
-[Architecture and interfaces](docs/architecture.md) describe the system flow and module boundaries. [Problem definition and use cases](docs/problem-use-cases.md) set out what the app should do and how we plan to evaluate it.
+- [Problem definition and use cases](docs/problem-use-cases.md)
+- [Architecture and interfaces](docs/architecture.md), including the memory design
+- [Data sources](data/SOURCES.md): six synthetic records, P-01 to P-06
 
-Phase I uses L1-L3, plus L5 memory and L6 semantic retrieval. We do not plan to add L9-L16 features in this phase. The catalogue may use permitted public information or clearly labeled synthetic examples. Its sources and permissions must be documented.
-
-## What you need
-
-- Python 3.10 or later.
-- The final dependency list, once the retrieval and response modules are chosen. Record tested versions in `requirements.txt` before submission.
-- Catalogue data and any embedding model/index in a form a new clone can reproduce.
-- No API key is needed for the proposed design. If the team later adds a service, document its setup and use placeholders only in `.env.example`. Never commit a real key.
+Phase I covers L1-L3 (conversation flow, response rules, architecture), **L5** memory and **L6** semantic retrieval. No hosted model or API key is used.
 
 ## Set up
 
-After the other modules and catalogue have been added, run these commands from the repository root:
+Python 3.10 or later (tested on 3.13). From the repository root:
 
 ```bash
 python -m venv .venv
@@ -44,45 +36,56 @@ source .venv/bin/activate       # macOS/Linux
 python -m pip install -r requirements.txt
 ```
 
-The current `requirements.txt` notes that Syed's files use only the Python standard library. Add the tested dependencies for the integrated app before submission.
+The first run downloads the `sentence-transformers/all-MiniLM-L6-v2` embedding model (about 90 MB) from Hugging Face; later runs use the local cache.
 
 ## Run
-
-After integration:
 
 ```bash
 python -m src.app
 ```
 
-To reopen the same local memory session:
+The app loads the search model at startup (10-15 s on CPU), prints the session ID, and then answers in about 0.1 s per question. To reopen a session and its saved preferences after a restart:
 
 ```bash
 python -m src.app --session-id demo-session
 ```
 
-Type `clear` to erase the current session's saved criteria or `quit` to exit. Until the other modules are in place, the CLI reports what is missing; it does not use fake components.
+Commands: `clear` (or `reset`, `clear preferences`) erases the session's saved preferences; `quit` exits. Saved preferences are stored in `session_memory.sqlite3` in the repository root (ignored by git); set `P28_MEMORY_DB` to use another file.
 
-## Example conversation
-
-The lines in brackets below describe expected behavior; they are not a transcript of a real run.
+## Example conversation (abridged from `evidence/transcripts/FT-04.txt`)
 
 ```text
-You: Show savings accounts with low monthly charges.
-Assistant: [A catalogue-backed answer with product IDs and sources]
-You: Compare the options on fees and minimum balance.
-Assistant: [A follow-up that uses saved criteria and cites the catalogue]
+You: Show savings accounts with online access.
+Assistant: Product information from the catalogue:
+• Basic Access Savings (ID: P-06) — ... [source: SYNTH-P-06]
+• Everyday Saver (ID: P-01) — ... [source: SYNTH-P-01]
+• Digital Start Account (ID: P-03) — ... [source: SYNTH-P-03]
+You: Keep savings accounts, but prioritize branch access instead.
+Assistant: Product information from the catalogue:
+• Branch Plus Savings (ID: P-02) — ... Monthly maintenance fee: ₹50 per month ... [source: SYNTH-P-02]
+...
 ```
 
 ## Tests and evidence
 
-The assignment calls for five functional executions, one for each scenario, plus two additional negative or edge cases. Save the inputs and context, expected and actual results, pass/fail, and a transcript, screenshot, or log for each. Include a multi-turn memory example and runtime evidence for L5 and L6. Record limitations and failures honestly.
+```bash
+python -m pytest -q                  # 74 automated tests
+python evidence/run_test_plan.py     # re-runs the scenarios and rewrites evidence/transcripts/
+python demo/run_scenarios.py         # response/validation module on its own (Prakhar)
+```
 
-The test plan is in [docs/TEST_PLAN.md](docs/TEST_PLAN.md). No execution results are included yet.
+- [Test plan and results](docs/TEST_PLAN.md): five functional runs (one per use case), two required edge runs and three extra runs, all passing, with transcripts in `evidence/transcripts/`.
+- Experiments and reviews: `evidence/experiments/` (memory experiment, retrieval experiment, orchestrator review, response/validation review) and `docs/evidence_claim_review.md`.
 
 ## Limitations
 
-The app cannot run end to end until the other modules are merged. Syed's current preference parser recognizes only a short list of criteria. Search quality will depend on the catalogue and the model/index Husna selects. If a fact is missing from the catalogue, the app should say so.
+- The catalogue is synthetic, so results show the pipeline works but say nothing about real bank products.
+- Answers list the full text of up to three records rather than only the requested fact, and a question about one named product may also list two others.
+- Preferences are extracted with simple rules. Ambiguous requests ("online or branch") leave the saved value unchanged, and unusual wording may be missed.
+- Input checks for sensitive data are pattern-based and are not a complete PII control.
+
+See [docs/TEST_PLAN.md](docs/TEST_PLAN.md) for the full list.
 
 ## Before submission
 
-Keep this project in the same GitHub repository for both phases and tag the Phase I snapshot `assignment-1`. Complete `CONTRIBUTIONS.md` with each member's files, functions, commits, review/test evidence, video time, demo, and challenge. Each member should also complete their AI-use note and be ready to explain their own code.
+Tag the Phase I snapshot `assignment-1` and keep the same repository for Phase II. Each member completes their row in `CONTRIBUTIONS.md` (including video timestamps) and their note in `AI_USE.md`.
