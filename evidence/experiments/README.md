@@ -7,5 +7,5 @@
 | `husna-retrieval-experiment-results.md` | Husna | L6 retrieval experiment |
 | `husna-review-prakhar.md` | Husna | Review of Prakhar's response and validation modules |
 | `../../docs/evidence_claim_review.md` (+ `docs/scenario_output.txt`) | Prakhar | Evidence-to-claim check of the response module |
-
-Still needed: Syed's review of the memory module and Prakhar's review of the retrieval module.
+| `syed-review-memory.md` | Syed | Review of Ruchi's memory module (draft, Syed to check and sign off) |
+| `prakhar-review-retrieval.md` | Prakhar | Review of Husna's retrieval module (draft, Prakhar to check and sign off) |

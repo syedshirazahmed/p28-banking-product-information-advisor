@@ -5,7 +5,7 @@
 | **Course** | Conversational AI (S1-26_AIMLCZG521) |
 | **Assignment** | Assignment 1, Phase I |
 | **Group ID** | 78 |
-| **Coordinator** | [COORDINATOR NAME] |
+| **Coordinator** | Syed Shiraz Ahmed |
 
 | Member | Registration number | Module |
 |---|---|---|
