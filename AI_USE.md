@@ -15,7 +15,9 @@ Each member should add a short, accurate note below. If you did not use AI tools
 
 ### Husna Hamid Toragall, 2025AB05042
 
-PENDING - complete personally.
+- **Tool:** ChatGPT (OpenAI)
+- **Purpose:** Used for guidance and assistance during the development of the L6 semantic retrieval module.
+- **My contribution:** Reviewed and modified the implementation, added tests, and personally ran the tests and retrieval experiments.
 
 ### Ruchi Mahajan, 2025AB05169
 

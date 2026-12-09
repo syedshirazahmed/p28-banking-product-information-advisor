@@ -1,2 +1,3 @@
-# The CLI orchestrator use Python's standard library only.
-# Add the final tested retrieval/response dependencies after team integration.
+numpy
+sentence-transformers
+pytest
