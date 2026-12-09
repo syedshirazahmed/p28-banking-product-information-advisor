@@ -13,7 +13,7 @@ Status as of 2026-12-09. "Done" means the work exists in the repository and was 
 | Five scenario runs and runtime evidence for L5/L6 | All four | `evidence/transcripts/`, `docs/TEST_PLAN.md` | Done |
 | Setup instructions, dependencies and safe configuration | Syed/coordinator | `README.md`, `requirements.txt`, `.env.example` | Done; versions pinned |
 | Five functional tests, two extra edge tests, and limitations | All four | `docs/TEST_PLAN.md`, `tests/`, `evidence/` | Done; 74 automated tests pass |
-| Individual code, test, experiment/review and cross-module review | Each member | `CONTRIBUTIONS.md`, `evidence/experiments/`, `docs/evidence_claim_review.md` | **Partial:** all four reviews exist; Prakhar's is a draft awaiting his sign-off. Syed's challenge is still PENDING |
+| Individual code, test, experiment/review and cross-module review | Each member | `CONTRIBUTIONS.md`, `evidence/experiments/`, `docs/evidence_claim_review.md` | **Partial:** all four reviews exist; Prakhar's is a draft awaiting his sign-off. |
 | Technical report PDF | Coordinator | `report/` | **Pending:** draft in `report/Group_78_A1_PhaseI_Report.md`; add group ID and links, export to PDF |
 | 12-20 minute individual demos | All four | `CONTRIBUTIONS.md`, `STREAM_LINK.txt` | **Pending:** record, upload, timestamp and check access |
 | GitHub URL, readable history and `assignment-1` tag | Coordinator | Git history, `README.md` | **Pending:** URL added; tag after final merge |
