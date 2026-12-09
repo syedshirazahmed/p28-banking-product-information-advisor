@@ -1,0 +1,10 @@
+Scenario: NE-02 - In-scope question with no matching catalogue entry
+Run at: 2026-12-09T15:48:05
+Environment: Windows 11, Python 3.13.14
+Session ID: ne-02
+Command: python evidence/run_test_plan.py NE-02
+
+You: Tell me about home loans for buying a house.
+Assistant: I could not find catalogue evidence for that request, so I can't give a grounded answer. Could you name the product or the feature you are asking about?
+[log] saved criteria after this turn: {}
+[log] turn time: 13291 ms

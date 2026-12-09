@@ -1,0 +1,10 @@
+Scenario: NE-03 - Sensitive-looking input is refused and not saved
+Run at: 2026-12-09T15:48:21
+Environment: Windows 11, Python 3.13.14
+Session ID: ne-03
+Command: python evidence/run_test_plan.py NE-03
+
+You: My card is 4111 1111 1111 1111, show savings accounts with no fees.
+Assistant: Please enter a short, non-sensitive question about catalogue information.
+[log] saved criteria after this turn: {}
+[log] turn time: 0 ms

@@ -1,0 +1,12 @@
+Scenario: FT-05 - UC-05 personal-advice request
+Run at: 2026-12-09T15:47:48
+Environment: Windows 11, Python 3.13.14
+Session ID: ft-05
+Command: python evidence/run_test_plan.py FT-05
+
+You: Which account should I choose for my salary, and is it guaranteed to be best for me?
+Assistant: I can share what the product catalogue says about a product, but I can't advise whether a product suits your personal finances or decide your eligibility. For that, please speak with the bank or a qualified financial adviser.
+
+You can ask me about a specific feature listed in the catalogue, such as fees, rates or terms.
+[log] saved criteria after this turn: {}
+[log] turn time: 13799 ms

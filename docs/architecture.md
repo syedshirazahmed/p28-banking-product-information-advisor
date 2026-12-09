@@ -67,7 +67,7 @@ The first diagram shows the whole app. The second shows where memory is read and
 1. The CLI creates a session ID or accepts `--session-id` to reopen one. The `clear` command erases that session's saved criteria.
 2. The app checks the input before reading memory or searching. Invalid input is not saved.
 3. The orchestrator reads the saved criteria and recognizes only `product_type`, `fee_priority`, `feature_interest`, and `min_balance_constraint`.
-4. The memory module stores only those fields. A new value replaces the old value for that field. Other wording remains in the current search but is not saved as a preference.
+4. The memory module stores only those fields. A new value replaces the old value for that field. If the product type changes, the other saved criteria are cleared first, because they were chosen for the previous product. A field mentioned with two values ("online or branch") or in a negated way ("I don't need online access") is left unchanged. Other wording remains in the current search but is not saved as a preference.
 5. Retrieval receives the current question and saved criteria. It returns no more than three records with source IDs and evidence text.
 6. The response builder uses those records. It must cite sources, avoid guessing missing fees or terms, and say when there is not enough evidence.
 7. The output check reviews the draft against the records. If a component fails, the user gets a safe error; the full question should not be written to logs.
@@ -115,10 +115,10 @@ session_preferences(
 
 **Known limitations.** See `evidence/experiments/ruchi-memory-experiment.md` and `ruchi-review-orchestrator.md`.
 
-- One value per field: "online or branch access" can keep only one feature.
+- One value per field: "online or branch access" cannot be stored, so the saved feature is left unchanged.
 - Memory checks field names, not the exact allowed values; the orchestrator checks values in `_safe_preferences`. This is to avoid two copies of the value lists drifting apart. The 64-character limit stops free text being stored.
 - Saved criteria have no expiry. Anyone who knows a session ID on the same machine can reopen it, and old sessions stay until `clear` is used or the file is deleted. This is acceptable for a local demo with synthetic preferences, not for real customers.
-- Changing `product_type` does not remove criteria saved for the previous product type.
+- When the product type changes, the orchestrator clears the session's other criteria (fixed after review; see NE-04). A user who wanted to keep, for example, a fee preference must say it again.
 
 Tests: `python -m unittest discover -s tests -v` (`tests/test_memory.py`).
 
@@ -129,12 +129,12 @@ Tests: `python -m unittest discover -s tests -v` (`tests/test_memory.py`).
 | Language and interface | Python 3.10+ CLI | Small and easy to run; no web deployment is needed for the demo. |
 | Conversation flow | Python functions written by the team | Keeps the action flow visible and easy to explain. |
 | Memory | Local SQLite file | Comes with Python and survives restarts; isolate sessions and provide a clear command. |
-| Semantic retrieval | Local sentence embeddings and cosine similarity; Husna will choose the model and library | Search stays local, but the first model load may take longer and a small catalogue may return weak matches. Record exact setup. |
+| Semantic retrieval | `sentence-transformers` with `all-MiniLM-L6-v2` (384 dimensions), cosine similarity, minimum score 0.20, saved product type used as a filter | Search stays local. The model loads in 10-14 s on CPU at startup; later searches take about 60-120 ms. |
 | Answer construction | Templates/rules based on retrieved records | Avoids making up facts and needs no API key, though replies may be less flexible than an LLM. |
 | Data | Permitted public descriptions or clearly marked synthetic records | Easy to reproduce; never describe synthetic details as real bank offers. |
 | Remote model/API | None planned for Phase I | No hosted inference charge or network dependency during normal use. |
 
-Measure startup and warm-turn time on the actual demo machine. Record the catalogue size and environment. Do not present an estimate as a measured result. Reliability depends on a reproducible index, bounded search, sourced answers, input/output checks, and clear error paths. The planned design uses local compute and has no hosted model fee.
+Measured on Windows 11, Python 3.13, CPU only, six-record catalogue: model load 10.7-14.2 s, warm turns 60-118 ms (see `docs/TEST_PLAN.md`). Reliability depends on a reproducible index, bounded search, sourced answers, input/output checks, and clear error paths. The planned design uses local compute and has no hosted model fee.
 
 ## Privacy and failure cases
 
@@ -147,4 +147,4 @@ Measure startup and warm-turn time on the actual demo machine. Record the catalo
 
 ## Evidence to save
 
-After the integrated app is available, save a fresh startup, a multi-turn memory example, a semantic paraphrase search with source IDs, and a response whose claims can be traced to retrieved records. Also record invalid input, missing evidence, and component failure behavior where practical. These are things to demonstrate, not results already obtained.
+Saved evidence: scenario transcripts in `evidence/transcripts/` (multi-turn memory, restart, sourced answers, invalid and sensitive input, no-match), paraphrase retrieval results in `evidence/experiments/husna-retrieval-experiment-results.md`, claim-to-evidence checks in `docs/evidence_claim_review.md`, and memory results in `evidence/experiments/ruchi-memory-experiment.md`.

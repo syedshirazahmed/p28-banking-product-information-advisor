@@ -57,18 +57,18 @@ The app provides general information only. It will not access bank accounts, mak
 
 | Lesson | How it applies | Phase I plan |
 |---|---|---|
-| L1 | Conversation flow and turn/action loop | Syed has drafted the orchestrator; integration and execution are still pending |
-| L2 | Response rules, clarification, and output control | Prakhar will add the rules/templates; implementation is pending |
-| L3 | Architecture, interfaces, session state, reliability and cost | Architecture is drafted; confirm it against the integrated app |
+| L1 | Conversation flow and turn/action loop | Implemented in `src/orchestrator.py` and `src/app.py`; run in FT-01 to FT-05 |
+| L2 | Response rules, clarification, and output control | Implemented in `src/response.py` and `src/validation.py` (advice boundary, missing-fact notes, claim checks); run in FT-03, FT-05, NE-01 to NE-03 |
+| L3 | Architecture, interfaces, session state, reliability and cost | `docs/architecture.md` matches the integrated app; latency measured in `docs/TEST_PLAN.md` |
 | L4 | External tools/function calling | Not selected; there are no outside actions or APIs |
-| L5 | Remembering search criteria | Selected; Ruchi owns session memory |
-| L6 | Searching the catalogue by meaning | Selected; Husna owns retrieval |
+| L5 | Remembering search criteria | Implemented in `src/memory.py` (SQLite); run in FT-02, FT-04, NE-04 and L5-RESTART |
+| L6 | Searching the catalogue by meaning | Implemented in `src/retrieval.py` (all-MiniLM-L6-v2, cosine similarity); run in FT-01 to FT-04 |
 | L7 | Retrieval-augmented generation | Not selected separately; responses use rules over retrieved records |
 | L8 | Iterative/agentic retrieval | Not selected; each turn uses one bounded search |
 
 ## Five planned conversations
 
-These are plans, not recorded runs. Replace example product IDs with IDs from the final catalogue, then save the actual outputs after running the app.
+All five were run on the integrated app on 2026-12-09 and passed; results are in `docs/TEST_PLAN.md` (FT-01 to FT-05) and transcripts in `evidence/transcripts/`. Product IDs refer to the synthetic catalogue in `data/products.json`.
 
 | Scenario ID | Task goal | User input and prior context | Expected system operation | Expected response | Measurable success condition | Relevant lessons |
 |---|---|---|---|---|---|---|

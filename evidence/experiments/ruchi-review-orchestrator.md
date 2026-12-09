@@ -48,3 +48,20 @@ These change behavior that others depend on, so they should be agreed by the tea
 
 - **FT-04** passes with the scripted wording ("Keep savings accounts, but prioritize branch access instead."), but finding 1 means a user who mentions both features gets an unexpected result. This is worth recording as a limitation.
 - Findings 3 and 5 are good candidates for the two extra negative/edge runs, because they show memory-related behavior a user can notice.
+
+## Status after fixes (2026-12-09)
+
+After the integration check, the findings were fixed in `src/orchestrator.py` and `src/app.py`, with regression tests in `tests/test_review_fixes.py` (13 tests, all passing). Syed should review these changes.
+
+| # | Fix |
+|---|---|
+| 1, 2 | If two values match the same field, the field is left unchanged instead of saving the first match. |
+| 3 | A match is skipped when a negation word comes up to two words before it in the same clause ("I don't need online access"); "no fees and online access" still saves online access. |
+| 4 | `points` and a bare `branch` no longer match; the patterns now need "reward points" or "branch access/support/visits". |
+| 5 | When the product type changes, the session's other criteria are cleared first. Verified in `evidence/transcripts/NE-04.txt`. |
+| 6 | Added "zero balance", "without a minimum balance", and "business account" / "account for my small business". |
+| 7 | The orchestrator logs only the exception type, never the message. |
+| 8 | `--session-id` is checked at startup (1-64 letters, digits, `-` or `_`). |
+| 9 | `reset`, `clear preferences` and `clear memory` also clear the session. |
+
+The integration check also found a separate crash: on Windows, redirecting the app's output to a file failed on the first rupee sign (cp1252 encoding). `src/app.py` now writes UTF-8.
