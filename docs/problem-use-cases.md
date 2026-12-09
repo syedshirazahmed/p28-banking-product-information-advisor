@@ -6,6 +6,7 @@
 **Assignment:** Assignment 1, Phase I  
 **Project:** P28, Banking Product Information Advisor  
 **Team:** Syed Shiraz Ahmed (2025AA05443), Husna Hamid Toragall (2025AB05042), Ruchi Mahajan (2025AB05169), Prakhar Singh (2025AB05173)  
+**Group ID:** 78  
 **Coordinator:** Not selected yet  
 **Formula:** 5443 + 5042 + 5169 + 5173 = 20,827; (20,827 mod 50) + 1 = 28.
 
