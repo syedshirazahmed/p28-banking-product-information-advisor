@@ -26,4 +26,6 @@ Each member should add a short, accurate note below. If you did not use AI tools
 
 ### Prakhar Singh, 2025AB05173
 
-PENDING - complete personally.
+* Tool: Claude Code (Anthropic, Claude Opus 5.5 model).
+* Why I used it: To understand the existing repository and interfaces, and to help write, documenting and test my Evidence-based answers, response rules, and validation .
+* Files drafted with assistance: 'src/response.py', 'src/validation.py'
