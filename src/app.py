@@ -9,9 +9,44 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
+import re
+import sys
 from uuid import uuid4
 
 from src.orchestrator import ConversationComponents, handle_turn
+
+# Keep model-download progress bars and Hugging Face notices out of the chat.
+for _name in ("HF_HUB_DISABLE_PROGRESS_BARS", "TRANSFORMERS_NO_ADVISORY_WARNINGS"):
+    os.environ.setdefault(_name, "1")
+for _name in ("HF_HUB_VERBOSITY", "TRANSFORMERS_VERBOSITY"):
+    os.environ.setdefault(_name, "error")
+
+CLEAR_COMMANDS = {"clear", "reset", "clear preferences", "clear memory"}
+_SESSION_ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,64}")
+
+
+def _use_utf8_output() -> None:
+    """Print catalogue text such as the rupee sign on any Windows console.
+
+    Without this, redirecting output to a file on Windows uses cp1252 and the
+    app crashes on the first answer that contains a rupee amount.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
+def _warm_up(components: ConversationComponents) -> None:
+    """Load the embedding model once at startup so the first answer is not slow."""
+    print("Loading the search model (the first run may download it)...")
+    try:
+        components.search_products("savings account", {}, 1)
+    except Exception:
+        # A real search will report a safe error later; do not stop the app here.
+        logging.warning("Search model could not be preloaded")
 
 
 def build_components() -> ConversationComponents:
@@ -50,7 +85,10 @@ def main() -> int:
         help="Reuse a local demo session ID to continue its saved criteria.",
     )
     args = parser.parse_args()
+    if args.session_id is not None and not _SESSION_ID_PATTERN.fullmatch(args.session_id):
+        parser.error("--session-id must be 1-64 letters, digits, '-' or '_'")
 
+    _use_utf8_output()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
     try:
         components = build_components()
@@ -60,6 +98,9 @@ def main() -> int:
     session_id = args.session_id or uuid4().hex
     print("P28 Banking Product Information Advisor")
     print("Informational product descriptions only. Do not enter account or personal financial details.")
+    print("All catalogue products are fictional examples, not real bank offers.")
+    _warm_up(components)
+    print(f"Session: {session_id}")
     print("Type 'quit' to end this session or 'clear' to clear its saved criteria.\n")
 
     while True:
@@ -72,7 +113,7 @@ def main() -> int:
         if user_text.casefold() in {"quit", "exit"}:
             print("Goodbye.")
             return 0
-        if user_text.casefold() == "clear":
+        if user_text.casefold().rstrip(".!") in CLEAR_COMMANDS:
             try:
                 components.clear_preferences(session_id)
                 print("Assistant: Your saved search criteria for this demo session have been cleared.\n")

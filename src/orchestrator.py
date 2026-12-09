@@ -33,17 +33,24 @@ class ConversationComponents:
 
 _PRODUCT_TYPES = {
     "savings account": (r"\bsavings? accounts?\b", "savings account"),
-    "current account": (r"\bcurrent accounts?\b|\bchecking accounts?\b", "current account"),
+    "current account": (
+        r"\bcurrent accounts?\b|\bchecking accounts?\b|\bbusiness accounts?\b"
+        r"|\baccounts? for (my |a )?(small )?business\b",
+        "current account",
+    ),
     "fixed deposit": (r"\bfixed deposits?\b|\bterm deposits?\b", "fixed deposit"),
     "credit card": (r"\bcredit cards?\b", "credit card"),
     "personal loan": (r"\bpersonal loans?\b", "personal loan"),
 }
 
 _FEATURES = {
-    "branch access": r"\b(branch|in.person|counter service)\b",
+    "branch access": (
+        r"\b(branch (access|banking|support|service|assistance|visits?)"
+        r"|visit(ing)? a branch|in.person|counter service)\b"
+    ),
     "online access": r"\b(online|internet|mobile app|digital)\b",
     "cashback": r"\bcashback\b",
-    "rewards": r"\b(rewards?|points?)\b",
+    "rewards": r"\b(rewards?|reward points|loyalty points)\b",
     "international use": r"\b(international|overseas|foreign transaction)\b",
     "interest rate": r"\b(high(er)?\s+interest|best\s+interest|interest\s+rate)\b",
 }
@@ -73,13 +80,20 @@ def extract_preference_updates(user_text: str) -> PreferenceMap:
     general financial profile extractor. Unrecognized wording remains in the
     current query and is still available to the retrieval component.
     """
-    text = user_text.casefold()
+    text = user_text.casefold().replace("’", "'")
     updates: PreferenceMap = {}
 
-    for pattern, normalized in _PRODUCT_TYPES.values():
-        if re.search(pattern, text):
-            updates["product_type"] = normalized
-            break
+    # If two different values are mentioned ("savings or current accounts",
+    # "online or branch access"), the field is left unchanged rather than
+    # guessing one of them. Negated mentions ("I don't need online access")
+    # are never saved.
+    product_types = {
+        normalized
+        for pattern, normalized in _PRODUCT_TYPES.values()
+        if _positive_match(pattern, text)
+    }
+    if len(product_types) == 1:
+        updates["product_type"] = product_types.pop()
 
     fee_terms = (
         r"\b(no|without|avoid|low)\s+(monthly\s+)?"
@@ -88,17 +102,38 @@ def extract_preference_updates(user_text: str) -> PreferenceMap:
     if re.search(fee_terms, text):
         updates["fee_priority"] = "low or no fees"
 
-    for label, pattern in _FEATURES.items():
-        if re.search(pattern, text):
-            updates["feature_interest"] = label
-            break
+    features = {label for label, pattern in _FEATURES.items() if _positive_match(pattern, text)}
+    if len(features) == 1:
+        updates["feature_interest"] = features.pop()
 
-    if re.search(r"\b(no|zero)\s+minimum\s+balance\b", text):
+    no_minimum = (
+        r"\b(no|zero)\s+(minimum\s+)?balance\b"
+        r"|\bwithout\s+(a\s+|any\s+)?minimum\s+balance\b|\bzero[- ]balance\b"
+    )
+    if re.search(no_minimum, text):
         updates["min_balance_constraint"] = "no minimum balance"
     elif re.search(r"\blow\s+minimum\s+balance\b", text):
         updates["min_balance_constraint"] = "low minimum balance"
 
     return updates
+
+
+# A negation word up to two words before a match, in the same clause:
+# "don't need online", "not interested in branch", "no digital".
+_NEGATION_BEFORE = re.compile(
+    r"\b(not|no|don't|do not|doesn't|never|without|isn't)\b(\W+\w+){0,2}\W*$"
+)
+# Clause boundaries, so "no fees and online access" does not negate "online".
+_CLAUSE_BREAK = re.compile(r"\b(?:and|but|or|while|instead)\b|[,;.]")
+
+
+def _positive_match(pattern: str, text: str) -> bool:
+    """True if the pattern occurs at least once without a negation just before it."""
+    for match in re.finditer(pattern, text):
+        clause = _CLAUSE_BREAK.split(text[: match.start()])[-1]
+        if not _NEGATION_BEFORE.search(clause):
+            return True
+    return False
 
 
 def build_retrieval_query(user_text: str, preferences: Mapping[str, Any]) -> str:
@@ -151,6 +186,12 @@ def handle_turn(
         # Update only recognized, low-risk search criteria. The memory module
         # owns persistence and must enforce the same allowlist.
         updates = extract_preference_updates(user_text)
+        new_type = updates.get("product_type")
+        if new_type and preferences.get("product_type") not in (None, new_type):
+            # Criteria chosen for the previous product type (for example a
+            # savings account's minimum balance) should not filter the new one.
+            components.clear_preferences(session_id)
+            preferences = {}
         if updates:
             saved = components.update_preferences(session_id, updates)
             preferences = _safe_preferences(saved) if saved is not None else _safe_preferences(
@@ -170,9 +211,10 @@ def handle_turn(
         if not isinstance(answer, str) or not answer.strip():
             raise TypeError("validate_output must return non-empty text")
         return answer
-    except Exception:
-        # Keep user data out of logs and return a stable, non-sensitive message.
-        logger.exception("Conversation turn failed")
+    except Exception as exc:
+        # Keep user data out of logs: an exception message from a component
+        # could quote the query, so log only the exception type.
+        logger.error("Conversation turn failed (%s)", type(exc).__name__)
         return (
             "I could not complete that product search just now. "
             "Please try again, or ask about a feature listed in the product catalogue."
